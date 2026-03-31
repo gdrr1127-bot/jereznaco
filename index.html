@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pregunta importante </title>
+
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+    }
+
+    body {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        text-align: center;
+        padding: 20px;
+    }
+
+    .contenedor {
+        max-width: 400px;
+        width: 100%;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+        margin-bottom: 40px;
+    }
+
+    .botones {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    button {
+        padding: 15px;
+        font-size: 1.1rem;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: transform 0.2s;
+    }
+
+    button:active {
+        transform: scale(0.95);
+    }
+
+    #si {
+        background-color: #00c853;
+        color: white;
+    }
+
+    #no {
+        background-color: #d50000;
+        color: white;
+    }
+
+    @media (min-width: 600px) {
+        h1 {
+            font-size: 2.2rem;
+        }
+
+        .botones {
+            flex-direction: row;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+    <h1>¿Pero si vamos a ir a Jerez o nadota? </h1>
+
+    <div class="botones">
+        <button id="si">Obvi ueeeee </button>
+        <button id="no">Ne w, váyase alv </button>
+    </div>
+</div>
+
+<script>
+function enviarRespuesta(respuesta) {
+    fetch("https://formspree.io/f/xqegbagk", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            respuesta: respuesta,
+            fecha: new Date().toLocaleString(),
+            dispositivo: navigator.userAgent
+        })
+    });
+}
+
+document.getElementById("si").onclick = () => {
+    enviarRespuesta("SI 😍");
+    setTimeout(() => {
+        window.location.href = "si.html";
+    }, 300);
+};
+
+document.getElementById("no").onclick = () => {
+    enviarRespuesta("NO 😒");
+    setTimeout(() => {
+        window.location.href = "no.html";
+    }, 300);
+};
+</script>
+
+</body>
+</html>
